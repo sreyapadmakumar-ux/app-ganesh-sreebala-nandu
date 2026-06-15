@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSN - Tournament Manager Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0f0e15] text-white font-sans min-h-screen">
+
+    <header class="bg-[#161420] border-b border-[#262335] px-8 py-4 flex justify-between items-center shadow-lg">
+        <div class="flex items-center gap-3">
+            <div class="bg-red-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-black text-xl tracking-tighter">GSN</div>
+            <h1 class="text-lg font-bold tracking-wide uppercase text-gray-200">Global Sports Network</h1>
+        </div>
+        <div class="text-xs font-semibold px-3 py-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-500 rounded-full flex items-center gap-2">
+            <span class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span> Dynamic Fixture Engine Live
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto p-8 grid grid-cols-1 xl:grid-cols-[380px_1fr_420px] gap-8">
+        
+        <aside class="flex flex-col gap-6">
+            <div class="bg-[#161420] border border-[#262335] rounded-2xl p-6 shadow-xl">
+                <h3 class="text-base font-bold text-gray-200 tracking-wide mb-5 flex items-center gap-2">
+                    <i class="fa-solid fa-calculator text-red-500"></i> Match Score Evaluator
+                </h3>
+                
+                <form id="match-entry-form" class="flex flex-col gap-5">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 block mb-2 uppercase">Team A Name</label>
+                            <input type="text" id="team-a-input" placeholder="e.g. Kerala Blasters" class="bg-[#0f0e15] border border-[#262335] text-sm text-white rounded-xl p-3 w-full outline-none focus:border-red-500" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 block mb-2 uppercase">Team B Name</label>
+                            <input type="text" id="team-b-input" placeholder="e.g. Mumbai City" class="bg-[#0f0e15] border border-[#262335] text-sm text-white rounded-xl p-3 w-full outline-none focus:border-red-500" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 block mb-2 uppercase">Team A Score</label>
+                            <input type="number" id="score-a-input" min="0" placeholder="0" class="bg-[#0f0e15] border border-[#262335] text-sm text-white rounded-xl p-3 w-full outline-none focus:border-red-500" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 block mb-2 uppercase">Team B Score</label>
+                            <input type="number" id="score-b-input" min="0" placeholder="0" class="bg-[#0f0e15] border border-[#262335] text-sm text-white rounded-xl p-3 w-full outline-none focus:border-red-500" required>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#0f0e15] border border-[#262335] p-4 rounded-xl flex items-center justify-between mt-1">
+                        <div class="flex flex-col">
+                            <span class="text-xs font-bold text-gray-300 flex items-center gap-2"><i class="fa-solid fa-cloud-showers-water text-cyan-400"></i> Postponed (Rain)?</span>
+                            <span class="text-[10px] text-gray-500">Auto splits tie points</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="rain-toggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-[#262335] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gray-400 after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-500 peer-checked:after:bg-white"></div>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="bg-red-600 text-white font-bold text-sm py-3.5 rounded-xl cursor-pointer hover:bg-red-700 active:scale-[0.99] transition shadow-lg shadow-red-600/10">
+                        Commit Result Update
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-[#161420] border border-[#262335] rounded-2xl p-6 shadow-xl">
+                <h3 class="text-base font-bold text-gray-200 tracking-wide mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-plus text-cyan-400"></i> Generate Upcoming Fixture
+                </h3>
+                <form id="fixture-generation-form" class="flex flex-col gap-4">
+                    <div>
+                        <label class="text-[10px] font-bold text-gray-400 block mb-1.5 uppercase">Match Date / Time</label>
+                        <input type="text" id="fixture-time-input" placeholder="e.g. Tonight, 7:30 PM" class="bg-[#0f0e15] border border-[#262335] text-sm text-white rounded-xl p-3 w-full outline-none focus:border-cyan-500" required>
+                    </div>
+                    <button type="submit" class="bg-cyan-600 text-white font-bold text-sm py-3 rounded-xl cursor-pointer hover:bg-cyan-700 active:scale-[0.99] transition shadow-lg">
+                        Schedule Match Slot
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="flex flex-col gap-8">
+            <section class="bg-[#161420] border border-[#262335] rounded-2xl p-6 shadow-xl">
+                <div class="flex justify-between items-center mb-5">
+                    <h2 class="text-base font-bold text-gray-200 tracking-wide flex items-center gap-2">
+                        <i class="fa-solid fa-table-list text-red-500"></i> Standings Points Table
+                    </h2>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse" id="points-table">
+                        <thead>
+                            <tr class="border-b border-[#262335] text-gray-400 text-xs tracking-wider uppercase font-bold">
+                                <th class="pb-3 pl-4">Team</th>
+                                <th class="pb-3 text-center">P</th>
+                                <th class="pb-3 text-center">W</th>
+                                <th class="pb-3 text-center">D</th>
+                                <th class="pb-3 text-center">L</th>
+                                <th class="pb-3 text-center text-cyan-400">PP (Rain)</th>
+                                <th class="pb-3 text-center pr-4">Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody id="points-table-body" class="divide-y divide-[#262335]/40 text-gray-300 font-medium">
+                            <tr id="empty-table-placeholder">
+                                <td colspan="7" class="py-10 text-center text-xs text-gray-500 font-medium">No standings data computed. Commit a match result to populate.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="bg-[#161420] border border-[#262335] rounded-2xl p-6 shadow-xl">
+                <h2 class="text-base font-bold text-gray-200 tracking-wide mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-days text-cyan-400"></i> Scheduled Upcoming Fixtures
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 custom-scrollbar max-h-[380px] overflow-y-auto pr-1" id="fixtures-timeline-container">
+                    <div class="col-span-2 text-center text-xs text-gray-600 py-8 font-medium" id="empty-fixtures-placeholder">No upcoming fixtures scheduled yet.</div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="flex flex-col gap-6">
+            <div class="bg-[#161420] border border-[#262335] rounded-2xl p-6 shadow-xl h-full flex flex-col">
+                <h2 class="text-base font-bold text-gray-200 tracking-wide mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-history text-gray-400"></i> Historical Match Logs
+                </h2>
+                <div class="flex flex-col gap-3 custom-scrollbar flex-grow overflow-y-auto pr-1" id="history-logs-box">
+                    <div class="text-center text-xs text-gray-600 py-12 font-medium" id="empty-history-placeholder">No finalized transactions recorded.</div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
